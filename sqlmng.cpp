@@ -14,7 +14,7 @@ Sqlmng::~Sqlmng()
         m_db.close();
     }
 }
-
+//数据库链接函数
 bool Sqlmng::initDatabase()
 {
     m_db = QSqlDatabase::addDatabase("QSQLITE");
@@ -25,7 +25,7 @@ bool Sqlmng::initDatabase()
     }
     return true;
 }
-
+//登录校验函数
 bool Sqlmng::login(QString username,QString rawPassword, bool* loginSuccess, int* userRole)
 {
     if (!m_db.isOpen()) {
@@ -78,5 +78,10 @@ bool Sqlmng::updateLastLogin(QString username)
         qDebug() << "更新最后登录时间失败:" << query.lastError().text();
         return false;
     }
+}
+
+void Sqlmng::OpenSQLiteTableFunc()//管理员考勤系统数据库的映射函数
+{
+
 }
 

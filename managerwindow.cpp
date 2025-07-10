@@ -26,7 +26,9 @@ managerwindow::managerwindow(QWidget *parent) :
 
         // 设置第二个页签的标题
         toolBox->setItemText(1, "系统设置");
-    initPage();
+
+
+        initPage();
 
 }
 
@@ -98,4 +100,6 @@ void managerwindow::dealMenu()
     }while(false);
 
 }
+
+
 

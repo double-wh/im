@@ -13,9 +13,44 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">ui.toolButton-&gt;setStyleSheet(&quot;QToolButton{background-color: rgb(85, 255, 127);\
+		border: 0; }\
+		QToolButton:hover{background-color: rgb(31, 59, 75);}\
+		QToolButton:pressed{background-color: rgb(255, 255, 53);}\
+		QToolBox::content {color:white;background-color: #303133;}\
+		QToolBox::content {color:white;background-color: #303133;}\
+		QToolBox::tab {color:white;background-color:#30133;}\
+		QToolBox::tab:selected {color:white;background-color:#606266;}\
+		QToolBox {border: none;color:white;background-color:#303133;}\
+&quot;);
+
+
+
+
+
+
+
+
+
+	
+
+</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <property name="styleSheet">
-    <string notr="true"/>
+    <string notr="true">QWidget#toolBoxPage_2 QToolBox {
+    border: none;
+    background-color:#303133;
+}
+QWidget#toolBoxPage_2 QToolBox::tab:selected {
+background-color:#606266;}
+
+QWidget#toolBoxPage_2 QToolBox::content {
+    background-color: #303133;
+
+}
+</string>
    </property>
    <layout class="QGridLayout" name="gridLayout_5">
     <property name="leftMargin">
@@ -69,13 +104,15 @@ background-color:#606266;}
 
 QToolBox::tab {
 color:white;
-background-color:#30133;}
+background-color:#303133;}
 
 QToolBox::content {
 color:white;
     background-color: #303133;
 
 }
+
+
 
 </string>
       </property>

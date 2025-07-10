@@ -22,10 +22,12 @@ public:
         return instance;
     }
 
-    bool initDatabase();
+    bool initDatabase();//连接数据库
 
-    bool login(QString username, QString password, bool* loginsuccess, int* role);
-    bool updateLastLogin(QString username);
+    bool login(QString username, QString password, bool* loginsuccess, int* role);//登录判断函数
+    bool updateLastLogin(QString username);//更新最后登录时间
+
+    void OpenSQLiteTableFunc();
 private:
     QSqlDatabase m_db;
 
