@@ -20,5 +20,6 @@ user_car::~user_car()
 
 void user_car::on_application_clicked()
 {
-
+    carparking_a dialog(this);
+    dialog.exec();
 }

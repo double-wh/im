@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include<QStandardItemModel>
+#include <carparking_a.h>
 
 namespace Ui {
 class user_car;
