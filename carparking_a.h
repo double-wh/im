@@ -10,6 +10,10 @@
 #include<QRadioButton>
 #include <QWidget>
 #include<QDebug>
+#include "sqlmng.h"
+#include <QProgressDialog>
+#include <QTimer>
+
 namespace Ui {
 class carparking_a;
 }
@@ -27,6 +31,8 @@ private:
 private slots:
     void onConfirmClicked();
 
+    void on_comboBox_currentIndexChanged(const QString &arg1);
+
 private:
     QLineEdit *ownername;
     QLineEdit *size;
@@ -35,6 +41,8 @@ private:
     QRadioButton *yes;
     QRadioButton *no;
     QPushButton *confirm;
+    QString currentSize;
+    Sqlmng* sqlManager;
 
 };
 

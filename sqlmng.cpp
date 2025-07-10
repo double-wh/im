@@ -18,7 +18,7 @@ Sqlmng::~Sqlmng()
 bool Sqlmng::initDatabase()
 {
     m_db = QSqlDatabase::addDatabase("QSQLITE");
-    m_db.setDatabaseName("D:/Qt/documents/build-intelligentCommunity-Desktop_Qt_5_12_2_MinGW_64_bit-Debug/debug/intelligentCommunity.db");
+    m_db.setDatabaseName("./debug/intelligentCommunity.db");
     if(!m_db.open()) {
         qDebug() << "error openning database:" <<m_db.lastError().text();
         return false;
@@ -34,26 +34,26 @@ bool Sqlmng::login(QString username,QString rawPassword, bool* loginSuccess, int
     }
 
     QSqlQuery query(m_db);
-        query.prepare("SELECT password, role FROM users WHERE username = :username");
-        query.bindValue(":username", username);
+    query.prepare("SELECT password, role FROM users WHERE username = :username");
+    query.bindValue(":username", username);
 
-        if (query.exec() && query.next()) {
-            QString storedHash = query.value(0).toString();
-            *userRole = query.value(1).toInt();
+    if (query.exec() && query.next()) {
+        QString storedHash = query.value(0).toString();
+        *userRole = query.value(1).toInt();
 
-            // 使用相同的用户名作为盐值重新计算哈希
-            QString calculatedHash = userlogin::hashPassword(rawPassword, username);
+        // 使用相同的用户名作为盐值重新计算哈希
+        QString calculatedHash = userlogin::hashPassword(rawPassword, username);
 
-            // 安全比较两个哈希值（防止时序攻击）
-            *loginSuccess = (calculatedHash == storedHash);
+        // 安全比较两个哈希值（防止时序攻击）
+        *loginSuccess = (calculatedHash == storedHash);
 
-            qDebug() << "Login attempt for:" << username;
-            qDebug() << "Stored hash:" << storedHash;
-            qDebug() << "Calculated hash:" << calculatedHash;
-            qDebug() << "Login success:" << *loginSuccess;
+        qDebug() << "Login attempt for:" << username;
+        qDebug() << "Stored hash:" << storedHash;
+        qDebug() << "Calculated hash:" << calculatedHash;
+        qDebug() << "Login success:" << *loginSuccess;
 
-            return true;
-        }
+        return true;
+    }
 
     *loginSuccess = false;
     return true;
@@ -80,8 +80,70 @@ bool Sqlmng::updateLastLogin(QString username)
     }
 }
 
-void Sqlmng::OpenSQLiteTableFunc()//管理员考勤系统数据库的映射函数
+bool Sqlmng::isCarNumberExists(const QString &carNumber)
 {
+    if (!m_db.isOpen()) {
+        qDebug() << "数据库未连接，无法检查车牌号";
+        return false;
+    }
 
+    QSqlQuery query(m_db);
+    query.prepare("SELECT carnumber FROM parking WHERE carnumber = :carNumber");
+    query.bindValue(":carNumber", carNumber);
+
+    if (query.exec() && query.next()) {
+        return query.value(0).toInt() > 0;
+    }
+
+    qDebug() << "检查车牌号失败:" << query.lastError().text();
+    return false;
 }
 
+void Sqlmng::CarParkingInfoAdd(const QString &userName,const int &type,const QString &size, const QString &carNumber)
+{
+    if(!m_db.isOpen()){
+        qDebug() <<"数据库连接失败无法进行车位申请";
+    }
+
+    QSqlQuery query(m_db);
+
+    query.prepare("SELECT userid FROM users WHERE Username = :username");
+    query.bindValue(":username", userName);
+
+
+    if (!query.exec()) {
+        qDebug() << "查询用户失败:" << query.lastError().text();
+        return;
+    }
+    // 检查是否有结果
+    if (!query.next()) {
+        // 没结果时，打印可能的原因
+        if (query.lastError().isValid()) {
+            qDebug() << "结果读取失败：" << query.lastError().text();
+        } else {
+            qDebug() << "查询无结果，用户不存在";
+        }
+        return;
+    }
+
+    int userId = query.value(0).toInt();
+
+    QSqlQuery insertQuery(m_db);
+    insertQuery.prepare("INSERT INTO parking (userid, type, size, carnumber, apply_time, status) "
+                        "VALUES (:userId, :type, :size, :carNumber, :applyTime, 0)");
+
+    insertQuery.bindValue(":userId", userId);
+    insertQuery.bindValue(":type", type);
+    insertQuery.bindValue(":size", size);
+    insertQuery.bindValue(":carNumber", carNumber);
+    insertQuery.bindValue(":applyTime", QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss"));
+
+
+    if (insertQuery.exec()) {
+        qDebug() << "车位申请信息添加成功，ID:" << insertQuery.lastInsertId().toInt();
+    } else {
+        qDebug() << "车位申请信息添加失败:" << insertQuery.lastError().text();
+
+
+    }
+}

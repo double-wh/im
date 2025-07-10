@@ -8,6 +8,7 @@
 #include <QSqlQuery>
 #include <QSqlError>
 
+
 class Sqlmng
 {
 public:
@@ -28,6 +29,8 @@ public:
     bool updateLastLogin(QString username);//更新最后登录时间
 
     void OpenSQLiteTableFunc();
+    bool isCarNumberExists(const QString &carNumber);
+    void CarParkingInfoAdd(const QString &userName, const int &type, const QString &size, const QString &carNumber);
 private:
     QSqlDatabase m_db;
 

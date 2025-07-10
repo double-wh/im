@@ -10,19 +10,6 @@ userWindow::userWindow(QWidget *parent) :
     ui(new Ui::userWindow)
 {
     ui->setupUi(this);
-
-//    connect(this->ppage1, &user_car::back, [=](){
-//           this->ppage1->hide();
-//           this->show();
-//       });
-//    connect(this->ppage2, &user_payment::back, [=](){
-//           this->ppage2->hide();
-//           this->show();
-//       });
-//    connect(this->ppage3, &user_repair::back, [=](){
-//           this->ppage3->hide();
-//           this->show();
-//       });
     initPage();
    }
 
