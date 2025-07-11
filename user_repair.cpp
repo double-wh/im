@@ -16,3 +16,15 @@ user_repair::~user_repair()
     delete ui;
 }
 
+
+void user_repair::on_tell_clicked()
+{
+    repair_a dialog(this);
+    dialog.exec();
+}
+
+void user_repair::on_evaluate_clicked()
+{
+    repair_v dialog(this);
+    dialog.exec();
+}

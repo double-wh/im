@@ -32,7 +32,7 @@
        </widget>
       </item>
       <item row="4" column="0">
-       <widget class="QLineEdit" name="lineEdit">
+       <widget class="QLineEdit" name="le_search">
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -71,14 +71,14 @@
        </widget>
       </item>
       <item row="4" column="4">
-       <widget class="QPushButton" name="pushButton_2">
+       <widget class="QPushButton" name="bt_canceluser">
         <property name="text">
          <string>删除</string>
         </property>
        </widget>
       </item>
       <item row="4" column="3">
-       <widget class="QPushButton" name="pushButton">
+       <widget class="QPushButton" name="bt_adduser">
         <property name="text">
          <string>添加</string>
         </property>

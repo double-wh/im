@@ -12,3 +12,13 @@ Parking_info::~Parking_info()
 {
     delete ui;
 }
+
+void Parking_info::on_pushButton_add_clicked()
+{
+
+
+    Add_car *add_che=new Add_car(this);
+    add_che->setWindowTitle("添加");
+    add_che->exec();
+
+}

@@ -2,7 +2,7 @@
 #define USER_PAYMENT_H
 
 #include <QMainWindow>
-
+#include<pay_a.h>
 namespace Ui {
 class user_payment;
 }

@@ -45,7 +45,14 @@ SOURCES += \
     user_payment.cpp \
     user_repair.cpp \
     carparking_a.cpp \
-    add_attend.cpp
+    add_attend.cpp \
+    pay_a.cpp \
+    repair_a.cpp \
+    repair_v.cpp \
+    sqlmgr.cpp \
+    add_people.cpp \
+    add_repair.cpp \
+    add_car.cpp
 
 HEADERS += \
         mainwindow.h \
@@ -67,7 +74,14 @@ HEADERS += \
     user_payment.h \
     user_repair.h \
     carparking_a.h \
-    add_attend.h
+    add_attend.h \
+    pay_a.h \
+    repair_a.h \
+    repair_v.h \
+    sqlmgr.h \
+    add_people.h \
+    add_repair.h \
+    add_car.h
 
 
 FORMS += \
@@ -89,7 +103,13 @@ FORMS += \
     user_payment.ui \
     user_repair.ui \
     carparking_a.ui \
-    add_attend.ui
+    add_attend.ui \
+    pay_a.ui \
+    repair_a.ui \
+    repair_v.ui \
+    add_people.ui \
+    add_repair.ui \
+    add_car.ui
 
 
 # Default rules for deployment.
@@ -99,3 +119,5 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 RESOURCES += \
     ../res/res.qrc
+
+DISTFILES +=

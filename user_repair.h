@@ -2,7 +2,8 @@
 #define USER_REPAIR_H
 
 #include <QMainWindow>
-
+#include<repair_a.h>
+#include<repair_v.h>
 namespace Ui {
 class user_repair;
 }
@@ -17,6 +18,11 @@ public:
 
 signals:
     void back();
+
+private slots:
+    void on_tell_clicked();
+
+    void on_evaluate_clicked();
 
 private:
     Ui::user_repair *ui;

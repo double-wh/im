@@ -30,7 +30,7 @@ void add_attend::on_saveButton_clicked()
     QString leaveStatus = ui->le_leavestatus->text();
     QDateTime modifyTime = ui->le_retime->dateTime();
 
-    Sqlmng* sqlManager = Sqlmng::instance();
+    Sqlmng* sqlManager = Sqlmng::instance();//数据库连接
 
     if (!sqlManager->database().isOpen()) {
         qDebug() << "Database initialization failed!";
