@@ -2,28 +2,52 @@
 #include <QCoreApplication>
 #include "userlogin.h"
 
-Sqlmng* Sqlmng::instance = nullptr;
+Sqlmng* Sqlmng::m_instance = nullptr;
+
 Sqlmng::Sqlmng()
 {
+    // 使用自定义连接名避免冲突
+    m_db = QSqlDatabase::addDatabase("QSQLITE", "intelligentCommunity_connection");
+    if (!initDatabase()) {
+        qDebug() << "数据库初始化失败";
+    }
     initDatabase();
 }
 
 Sqlmng::~Sqlmng()
 {
-    if(m_db.isOpen()){
+    if (m_db.isOpen()) {
+        QString connectionName = m_db.connectionName();
         m_db.close();
+        QSqlDatabase::removeDatabase(connectionName);
+        qDebug() << "数据库连接已关闭并移除";
     }
 }
-//数据库链接函数
+
+Sqlmng* Sqlmng::instance()
+{
+    if (!m_instance) {
+        m_instance = new Sqlmng();
+    }
+    return m_instance;
+}
+
+//数据库初始化函数
 bool Sqlmng::initDatabase()
 {
-    m_db = QSqlDatabase::addDatabase("QSQLITE");
+    if(m_db.isOpen()) return true;
+
     m_db.setDatabaseName("./debug/intelligentCommunity.db");
     if(!m_db.open()) {
         qDebug() << "error openning database:" <<m_db.lastError().text();
         return false;
     }
     return true;
+}
+
+QSqlDatabase &Sqlmng::database()
+{
+    return m_db;
 }
 //登录校验函数
 bool Sqlmng::login(QString username,QString rawPassword, bool* loginSuccess, int* userRole)
@@ -143,7 +167,5 @@ void Sqlmng::CarParkingInfoAdd(const QString &userName,const int &type,const QSt
         qDebug() << "车位申请信息添加成功，ID:" << insertQuery.lastInsertId().toInt();
     } else {
         qDebug() << "车位申请信息添加失败:" << insertQuery.lastError().text();
-
-
     }
 }

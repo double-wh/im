@@ -7,7 +7,6 @@ userlogin::userlogin(QWidget *parent) :
 {
     ui->setupUi(this);
     connect(ui->pushButton_esc, &QPushButton::clicked, this, &userlogin::close);
-    sqlManager = Sqlmng::getInstance(); // 获取Sqlmng单例
 }
 
 userlogin::~userlogin()
@@ -35,6 +34,7 @@ void userlogin::on_pushButton_login_clicked()
     // 对用户输入的密码进行哈希处理
     QString hashedPassword = hashPassword(password, username); // 使用用户名作为盐值
 
+    Sqlmng* sqlManager = Sqlmng::instance();//调用数据库链接
     // 调用Sqlmng的登录验证接口
     bool loginSuccess = false;
     int userRole = -1;

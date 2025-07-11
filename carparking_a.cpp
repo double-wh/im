@@ -9,8 +9,6 @@ carparking_a::carparking_a(QWidget *parent) :
 {
     ui->setupUi(this);
     connect(ui->confirm, &QPushButton::clicked, this, &carparking_a::onConfirmClicked);
-    sqlManager = Sqlmng::getInstance(); // 获取Sqlmng单例
-
 
     ui->comboBox->addItem("请选择车位大小", "");
     ui->comboBox->addItem("大", "大");
@@ -47,6 +45,8 @@ void carparking_a::onConfirmClicked()
         QMessageBox::warning(this, "提示", "请选择车位大小");
         return;
     }
+
+    Sqlmng* sqlManager = Sqlmng::instance();//获取单例
 
     if (sqlManager->isCarNumberExists(carNumber)) {
         QMessageBox::warning(this, "提示", "该车牌号已提交过申请，不能重复申请！");

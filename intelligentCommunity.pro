@@ -44,7 +44,8 @@ SOURCES += \
     user_car.cpp \
     user_payment.cpp \
     user_repair.cpp \
-    carparking_a.cpp
+    carparking_a.cpp \
+    add_attend.cpp
 
 HEADERS += \
         mainwindow.h \
@@ -65,7 +66,8 @@ HEADERS += \
     user_car.h \
     user_payment.h \
     user_repair.h \
-    carparking_a.h
+    carparking_a.h \
+    add_attend.h
 
 
 FORMS += \
@@ -86,7 +88,8 @@ FORMS += \
     user_car.ui \
     user_payment.ui \
     user_repair.ui \
-    carparking_a.ui
+    carparking_a.ui \
+    add_attend.ui
 
 
 # Default rules for deployment.

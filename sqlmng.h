@@ -7,24 +7,16 @@
 #include <QDateTime>
 #include <QSqlQuery>
 #include <QSqlError>
-
+#include <stdexcept>
 
 class Sqlmng
 {
 public:
-    Sqlmng();
-    ~Sqlmng();
+    Sqlmng(const Sqlmng&) = delete;
+    Sqlmng& operator=(const Sqlmng&) = delete;
+    static Sqlmng* instance();
 
-    static Sqlmng* instance;
-    static Sqlmng* getInstance(){
-        if(nullptr == instance){
-            instance = new Sqlmng();
-        }
-        return instance;
-    }
-
-    bool initDatabase();//连接数据库
-
+    QSqlDatabase& database();// 添加公共方法获取数据库连接
     bool login(QString username, QString password, bool* loginsuccess, int* role);//登录判断函数
     bool updateLastLogin(QString username);//更新最后登录时间
 
@@ -33,7 +25,10 @@ public:
     void CarParkingInfoAdd(const QString &userName, const int &type, const QString &size, const QString &carNumber);
 private:
     QSqlDatabase m_db;
-
+    Sqlmng();
+    ~Sqlmng();
+    bool initDatabase();//初始化数据库
+    static Sqlmng* m_instance;
 };
 
 #endif // SQLMNG_H

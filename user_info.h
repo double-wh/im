@@ -2,6 +2,7 @@
 #define USER_INFO_H
 
 #include <QWidget>
+#include <sqlmng.h>
 
 namespace Ui {
 class User_Info;
@@ -17,6 +18,7 @@ public:
 
 private:
     Ui::User_Info *ui;
+    Sqlmng* sqlManager;
 };
 
 #endif // USER_INFO_H
