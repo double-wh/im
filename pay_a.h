@@ -7,9 +7,13 @@
 #include <QFormLayout>
 #include <QVBoxLayout>
 #include <QMessageBox>
-#include<QRadioButton>
+#include <QRadioButton>
 #include <QWidget>
-#include<QDebug>
+#include <QDebug>
+#include <QSqlDatabase>
+#include <QSqlQuery>
+#include "sqlmng.h"
+
 namespace Ui {
 class pay_a;
 }
@@ -24,18 +28,12 @@ public:
 
 private:
     Ui::pay_a *ui;
+    bool addPaymentRecord(const QString &state, double money);
+    double getCurrentBalance(const QString &state); // 按类型获取余额
+    bool validateInput(const QString &money);
+
 private slots:
-    void onConfirmClicked();
-
-private:
-    QLineEdit *item;
-    QLineEdit *money;
-
-
-    QPushButton *wx;
-     QPushButton *zfb;
-      QPushButton *zgyl;
-
+    void onPaymentClicked();
 };
 
 #endif // PAY_A_H

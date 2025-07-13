@@ -28,21 +28,23 @@ public:
 
 private:
     Ui::carparking_a *ui;
+    QString currentSize;
+        Sqlmng* sqlManager;
 private slots:
     void onConfirmClicked();
 
     void on_comboBox_currentIndexChanged(const QString &arg1);
 
-private:
-    QLineEdit *ownername;
-    QLineEdit *size;
-    QLineEdit *number;
-    QLabel *label_3;
-    QRadioButton *yes;
-    QRadioButton *no;
-    QPushButton *confirm;
-    QString currentSize;
-    Sqlmng* sqlManager;
+//private:
+//    QLineEdit *ownername;
+//    QLineEdit *size;
+//    QLineEdit *number;
+//    QLabel *label_3;
+//    QRadioButton *yes;
+//    QRadioButton *no;
+//    QPushButton *confirm;
+//    QString currentSize;
+//    Sqlmng* sqlManager;
 
 };
 

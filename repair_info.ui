@@ -14,31 +14,10 @@
    <string>Form</string>
   </property>
   <layout class="QGridLayout" name="gridLayout_2">
-   <item row="0" column="0">
+   <item row="0" column="1">
     <widget class="QWidget" name="widget" native="true">
      <layout class="QGridLayout" name="gridLayout">
-      <item row="0" column="0">
-       <widget class="QLabel" name="label">
-        <property name="text">
-         <string>维修信息管理系统</string>
-        </property>
-       </widget>
-      </item>
-      <item row="4" column="1">
-       <widget class="QPushButton" name="pushButton_4">
-        <property name="text">
-         <string>搜索</string>
-        </property>
-       </widget>
-      </item>
-      <item row="4" column="3">
-       <widget class="QPushButton" name="addbt">
-        <property name="text">
-         <string>添加</string>
-        </property>
-       </widget>
-      </item>
-      <item row="4" column="2">
+      <item row="4" column="4">
        <spacer name="horizontalSpacer">
         <property name="orientation">
          <enum>Qt::Horizontal</enum>
@@ -54,8 +33,25 @@
         </property>
        </spacer>
       </item>
+      <item row="4" column="5">
+       <widget class="QPushButton" name="bt_repair">
+        <property name="text">
+         <string>更改维修状态</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="2">
+       <widget class="QPushButton" name="bt_search">
+        <property name="text">
+         <string>搜索</string>
+        </property>
+       </widget>
+      </item>
       <item row="4" column="0">
-       <widget class="QLineEdit" name="lineEdit">
+       <widget class="QComboBox" name="cb_search"/>
+      </item>
+      <item row="4" column="1">
+       <widget class="QLineEdit" name="le_search">
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -70,10 +66,24 @@
         </property>
        </widget>
       </item>
+      <item row="4" column="3">
+       <widget class="QPushButton" name="bt_reset">
+        <property name="text">
+         <string>重置</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QLabel" name="label">
+        <property name="text">
+         <string>维修信息管理系统</string>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>
-   <item row="1" column="0">
+   <item row="1" column="1">
     <widget class="QTableView" name="tableView"/>
    </item>
   </layout>

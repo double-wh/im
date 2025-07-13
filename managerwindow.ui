@@ -195,6 +195,43 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
            <property name="spacing">
             <number>0</number>
            </property>
+           <item row="1" column="0">
+            <widget class="QToolButton" name="btn">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>120</width>
+               <height>55</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>120</width>
+               <height>16777215</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QWidget#tool QPushButton{border:none;background-color:gray;}</string>
+             </property>
+             <property name="text">
+              <string>物业工作人员维护</string>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+             <attribute name="buttonGroup">
+              <string notr="true">buttonGroup_2</string>
+             </attribute>
+            </widget>
+           </item>
            <item row="3" column="0">
             <widget class="QToolButton" name="btn_3">
              <property name="sizePolicy">
@@ -256,43 +293,6 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
               <string>批假</string>
              </property>
              <property name="checkable">
-              <bool>true</bool>
-             </property>
-             <attribute name="buttonGroup">
-              <string notr="true">buttonGroup_2</string>
-             </attribute>
-            </widget>
-           </item>
-           <item row="1" column="0">
-            <widget class="QToolButton" name="btn">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="minimumSize">
-              <size>
-               <width>120</width>
-               <height>55</height>
-              </size>
-             </property>
-             <property name="maximumSize">
-              <size>
-               <width>120</width>
-               <height>16777215</height>
-              </size>
-             </property>
-             <property name="styleSheet">
-              <string notr="true">QWidget#tool QPushButton{border:none;background-color:gray;}</string>
-             </property>
-             <property name="text">
-              <string>物业工作人员维护</string>
-             </property>
-             <property name="checkable">
-              <bool>true</bool>
-             </property>
-             <property name="checked">
               <bool>true</bool>
              </property>
              <attribute name="buttonGroup">

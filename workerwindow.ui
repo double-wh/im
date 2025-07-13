@@ -15,9 +15,7 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <property name="styleSheet">
-    <string notr="true">QWidget#tool{background-color:#303133}
-QWidget#tool QToolButton{border:none;background-color:#303133;color:white;min-height:55px;font-size:14px;}
-QWidget#tool QToolButton:checked{background-color:#606266;}</string>
+    <string notr="true"/>
    </property>
    <layout class="QGridLayout" name="gridLayout_2">
     <property name="leftMargin">
@@ -52,6 +50,11 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
         <height>16777215</height>
        </size>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QWidget#tool{background-color:#303133}
+QWidget#tool QToolButton{border:none;background-color:#303133;color:white;min-height:55px;font-size:14px;}
+QWidget#tool QToolButton:checked{background-color:#606266;}</string>
+      </property>
       <layout class="QGridLayout" name="gridLayout">
        <property name="leftMargin">
         <number>0</number>
@@ -68,18 +71,30 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
        <property name="spacing">
         <number>0</number>
        </property>
-       <item row="4" column="0">
-        <spacer name="verticalSpacer">
-         <property name="orientation">
-          <enum>Qt::Vertical</enum>
+       <item row="2" column="0">
+        <widget class="QToolButton" name="wnm_repair">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
          </property>
-         <property name="sizeHint" stdset="0">
+         <property name="maximumSize">
           <size>
-           <width>20</width>
-           <height>40</height>
+           <width>120</width>
+           <height>16777215</height>
           </size>
          </property>
-        </spacer>
+         <property name="text">
+          <string>维修管理</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <attribute name="buttonGroup">
+          <string notr="true">buttonGroup</string>
+         </attribute>
+        </widget>
        </item>
        <item row="0" column="0">
         <widget class="QToolButton" name="wnm_user">
@@ -103,6 +118,34 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
          </property>
          <property name="checked">
           <bool>true</bool>
+         </property>
+         <attribute name="buttonGroup">
+          <string notr="true">buttonGroup</string>
+         </attribute>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QToolButton" name="wnm_parking">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>120</width>
+           <height>16777215</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>车位管理</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="toolButtonStyle">
+          <enum>Qt::ToolButtonTextBesideIcon</enum>
          </property>
          <attribute name="buttonGroup">
           <string notr="true">buttonGroup</string>
@@ -134,14 +177,21 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
          </attribute>
         </widget>
        </item>
-       <item row="2" column="0">
-        <widget class="QToolButton" name="wnm_repair">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
+       <item row="7" column="0">
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
          </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="6" column="0">
+        <widget class="QToolButton" name="wnm_leave">
          <property name="maximumSize">
           <size>
            <width>120</width>
@@ -149,7 +199,7 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
           </size>
          </property>
          <property name="text">
-          <string>维修管理</string>
+          <string>请销假管理</string>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -159,14 +209,8 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
          </attribute>
         </widget>
        </item>
-       <item row="1" column="0">
-        <widget class="QToolButton" name="wnm_parking">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
+       <item row="5" column="0" colspan="2">
+        <widget class="QToolButton" name="wnm_attend">
          <property name="maximumSize">
           <size>
            <width>120</width>
@@ -174,13 +218,10 @@ QWidget#tool QToolButton:checked{background-color:#606266;}</string>
           </size>
          </property>
          <property name="text">
-          <string>车位管理</string>
+          <string>打卡出勤</string>
          </property>
          <property name="checkable">
           <bool>true</bool>
-         </property>
-         <property name="toolButtonStyle">
-          <enum>Qt::ToolButtonTextBesideIcon</enum>
          </property>
          <attribute name="buttonGroup">
           <string notr="true">buttonGroup</string>

@@ -3,11 +3,16 @@
 
 #include <QDialog>
 #include <QMainWindow>
+#include <QStatusBar>
+
 #include "wuyemanagerwindow.h"
 #include "manager_pijia.h"
 #include "manager_kaoqin.h"
 #include "manager_canshu.h"
 #include "manager_chushi.h"
+
+
+
 namespace Ui {
 class managerwindow;
 }

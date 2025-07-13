@@ -9,6 +9,7 @@
 #include <QSqlError>
 #include <stdexcept>
 
+
 class Sqlmng
 {
 public:
@@ -17,12 +18,14 @@ public:
     static Sqlmng* instance();
 
     QSqlDatabase& database();// 添加公共方法获取数据库连接
-    bool login(QString username, QString password, bool* loginsuccess, int* role);//登录判断函数
+    bool login(const QString &username, const QString &password, bool *loginsuccess, int* role);//登录判断函数
     bool updateLastLogin(QString username);//更新最后登录时间
-
+    int getCurrentUserId() const;
     void OpenSQLiteTableFunc();
     bool isCarNumberExists(const QString &carNumber);
-    void CarParkingInfoAdd(const QString &userName, const int &type, const QString &size, const QString &carNumber);
+    void CarParkingInfoAdd(const QString &userName, const QString &type, const QString &size, const QString &carNumber);
+    int getUserIdByUsername(const QString& username);
+
 private:
     QSqlDatabase m_db;
     Sqlmng();

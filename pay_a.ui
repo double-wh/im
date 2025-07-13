@@ -30,8 +30,8 @@
        </property>
        <property name="sizeHint" stdset="0">
         <size>
-         <width>20</width>
-         <height>40</height>
+         <width>383</width>
+         <height>13</height>
         </size>
        </property>
       </spacer>
@@ -41,12 +41,33 @@
        <item>
         <widget class="QLabel" name="label_2">
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:12pt; font-weight:600;&quot;&gt;缴费项目：&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:12pt; font-weight:600;&quot;&gt;缴费类型：&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QLineEdit" name="item"/>
+        <widget class="QComboBox" name="item">
+         <item>
+          <property name="text">
+           <string>水费</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>电费</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>燃气费</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>物业费</string>
+          </property>
+         </item>
+        </widget>
        </item>
       </layout>
      </item>
@@ -57,8 +78,8 @@
        </property>
        <property name="sizeHint" stdset="0">
         <size>
-         <width>20</width>
-         <height>40</height>
+         <width>383</width>
+         <height>13</height>
         </size>
        </property>
       </spacer>
@@ -84,8 +105,8 @@
        </property>
        <property name="sizeHint" stdset="0">
         <size>
-         <width>20</width>
-         <height>40</height>
+         <width>383</width>
+         <height>13</height>
         </size>
        </property>
       </spacer>
@@ -111,8 +132,8 @@ width: 100px; /* 按钮宽度，按需改 */
        </property>
        <property name="sizeHint" stdset="0">
         <size>
-         <width>20</width>
-         <height>40</height>
+         <width>383</width>
+         <height>13</height>
         </size>
        </property>
       </spacer>
@@ -138,8 +159,8 @@ width: 100px; /* 按钮宽度，按需改 */
        </property>
        <property name="sizeHint" stdset="0">
         <size>
-         <width>20</width>
-         <height>40</height>
+         <width>383</width>
+         <height>13</height>
         </size>
        </property>
       </spacer>
@@ -165,8 +186,8 @@ width: 100px; /* 按钮宽度，按需改 */
        </property>
        <property name="sizeHint" stdset="0">
         <size>
-         <width>20</width>
-         <height>40</height>
+         <width>383</width>
+         <height>13</height>
         </size>
        </property>
       </spacer>
@@ -174,15 +195,6 @@ width: 100px; /* 按钮宽度，按需改 */
     </layout>
    </item>
   </layout>
-  <zorder>zfb</zorder>
-  <zorder>label</zorder>
-  <zorder>label_2</zorder>
-  <zorder>label_3</zorder>
-  <zorder>zgyl</zorder>
-  <zorder>item</zorder>
-  <zorder>money</zorder>
-  <zorder>horizontalSpacer</zorder>
-  <zorder>wx</zorder>
   <zorder></zorder>
  </widget>
  <resources/>

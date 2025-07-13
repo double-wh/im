@@ -14,6 +14,14 @@ class Add_car : public QDialog
 public:
     explicit Add_car(QWidget *parent = nullptr);
     ~Add_car();
+    // 获取用户输入的方法
+    QString getCarSize() const;
+      bool getChargingStatus() const;
+      double getHireMoney() const;
+private slots:
+      void on_bt_accept_clicked();
+
+      void on_bt_reject_clicked();
 
 private:
     Ui::Add_car *ui;

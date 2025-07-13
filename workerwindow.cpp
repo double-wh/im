@@ -26,10 +26,16 @@ void workerWindow::initPage()
     m_parking = new Parking_info(this);
     m_repair = new Repair_info(this);
     m_payment = new Payment_info(this);
+    m_attend = new Attend_info(this);
+    m_leave = new Leave_info(this);
+
     ui->stackedWidget->addWidget(m_user);
     ui->stackedWidget->addWidget(m_parking);
     ui->stackedWidget->addWidget(m_repair);
     ui->stackedWidget->addWidget(m_payment);
+    ui->stackedWidget->addWidget(m_attend);
+    ui->stackedWidget->addWidget(m_leave);
+
     ui->stackedWidget->setCurrentIndex(0);
 
     auto l = ui->tool->children();
@@ -64,6 +70,16 @@ void workerWindow::dealMenu()
         if("wnm_payment" == str)
         {
             ui->stackedWidget->setCurrentIndex(3);
+            break;
+        }
+        if("wnm_attend" == str)
+        {
+            ui->stackedWidget->setCurrentIndex(4);
+            break;
+        }
+        if("wnm_leave" == str)
+        {
+            ui->stackedWidget->setCurrentIndex(5);
             break;
         }
     }while (false);

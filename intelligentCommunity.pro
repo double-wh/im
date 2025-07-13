@@ -5,6 +5,7 @@
 #-------------------------------------------------
 
 QT       += core gui sql
+QT       += svg widgets
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -45,14 +46,15 @@ SOURCES += \
     user_payment.cpp \
     user_repair.cpp \
     carparking_a.cpp \
-    add_attend.cpp \
     pay_a.cpp \
     repair_a.cpp \
     repair_v.cpp \
-    sqlmgr.cpp \
     add_people.cpp \
     add_repair.cpp \
-    add_car.cpp
+    add_car.cpp \
+    add_users.cpp \
+    attend_info.cpp \
+    leave_info.cpp
 
 HEADERS += \
         mainwindow.h \
@@ -74,14 +76,15 @@ HEADERS += \
     user_payment.h \
     user_repair.h \
     carparking_a.h \
-    add_attend.h \
     pay_a.h \
     repair_a.h \
     repair_v.h \
-    sqlmgr.h \
     add_people.h \
     add_repair.h \
-    add_car.h
+    add_car.h \
+    add_users.h \
+    attend_info.h \
+    leave_info.h
 
 
 FORMS += \
@@ -103,13 +106,15 @@ FORMS += \
     user_payment.ui \
     user_repair.ui \
     carparking_a.ui \
-    add_attend.ui \
     pay_a.ui \
     repair_a.ui \
     repair_v.ui \
     add_people.ui \
     add_repair.ui \
-    add_car.ui
+    add_car.ui \
+    add_users.ui \
+    attend_info.ui \
+    leave_info.ui
 
 
 # Default rules for deployment.

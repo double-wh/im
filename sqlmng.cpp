@@ -1,6 +1,8 @@
 #include "sqlmng.h"
 #include <QCoreApplication>
 #include "userlogin.h"
+#include <QDebug>
+
 
 Sqlmng* Sqlmng::m_instance = nullptr;
 
@@ -50,10 +52,12 @@ QSqlDatabase &Sqlmng::database()
     return m_db;
 }
 //登录校验函数
-bool Sqlmng::login(QString username,QString rawPassword, bool* loginSuccess, int* userRole)
+bool Sqlmng::login(const QString &username, const QString &rawPassword, bool* loginSuccess, int* userRole)
 {
+    qDebug() << "执行登录验证前，数据库状态:" << m_db.isOpen();
+
     if (!m_db.isOpen()) {
-        qDebug() << "Database not open";
+        qDebug() << "错误：数据库未打开，无法执行登录验证";
         return false;
     }
 
@@ -65,15 +69,13 @@ bool Sqlmng::login(QString username,QString rawPassword, bool* loginSuccess, int
         QString storedHash = query.value(0).toString();
         *userRole = query.value(1).toInt();
 
-        // 使用相同的用户名作为盐值重新计算哈希
-        QString calculatedHash = userlogin::hashPassword(rawPassword, username);
 
         // 安全比较两个哈希值（防止时序攻击）
-        *loginSuccess = (calculatedHash == storedHash);
+        *loginSuccess = (rawPassword == storedHash);
 
         qDebug() << "Login attempt for:" << username;
         qDebug() << "Stored hash:" << storedHash;
-        qDebug() << "Calculated hash:" << calculatedHash;
+        qDebug() << "Calculated hash:" << rawPassword;
         qDebug() << "Login success:" << *loginSuccess;
 
         return true;
@@ -86,7 +88,7 @@ bool Sqlmng::login(QString username,QString rawPassword, bool* loginSuccess, int
 bool Sqlmng::updateLastLogin(QString username)
 {
     if (!m_db.isOpen()) {
-        qDebug() << "Database not open";
+        qDebug() << "Database not open2";
         return false;
     }
 
@@ -123,7 +125,8 @@ bool Sqlmng::isCarNumberExists(const QString &carNumber)
     return false;
 }
 
-void Sqlmng::CarParkingInfoAdd(const QString &userName,const int &type,const QString &size, const QString &carNumber)
+void Sqlmng::CarParkingInfoAdd(const QString &userName,const QString
+                               &type,const QString &size, const QString &carNumber)
 {
     if(!m_db.isOpen()){
         qDebug() <<"数据库连接失败无法进行车位申请";
@@ -168,4 +171,23 @@ void Sqlmng::CarParkingInfoAdd(const QString &userName,const int &type,const QSt
     } else {
         qDebug() << "车位申请信息添加失败:" << insertQuery.lastError().text();
     }
+}
+
+int Sqlmng::getUserIdByUsername(const QString &username)
+{
+    qDebug() << "获取用户ID前，数据库状态:" << m_db.isOpen();
+
+    if (!m_db.isOpen()) {
+        qDebug() << "错误：数据库未打开，无法获取用户ID";
+        return -1;
+    }
+    QSqlQuery query(m_db);
+    query.prepare("SELECT userid FROM users WHERE username = :username");
+    query.bindValue(":username", username);
+
+    if (query.exec() && query.next()) {
+        return query.value(0).toInt();
+    }
+
+    return -1; // 未找到用户
 }

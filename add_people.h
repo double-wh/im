@@ -2,7 +2,7 @@
 #define ADD_PEOPLE_H
 
 #include <QDialog>
-#include <sqlmgr.h>
+#include <sqlmng.h>
 namespace Ui {
 class add_people;
 }
@@ -14,6 +14,10 @@ class add_people : public QDialog
 public:
     explicit add_people(QWidget *parent = nullptr);
     ~add_people();
+    QString getUsername() const;
+       QString getPassword() const;
+       QString getTel() const;
+       QString getNote() const;
 
 private slots:
     void on_bt_accept_clicked();
@@ -22,8 +26,7 @@ private slots:
 
 private:
     Ui::add_people *ui;
-SqlMgr* m_sqlMgr;
-QString encryptPassword(const QString& password);
+//QString encryptPassword(const QString& password);
 };
 
 #endif // ADD_PEOPLE_H
